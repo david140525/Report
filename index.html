@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>听课评估表 - Class Observation Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #000;
+            font-size: 12px;
+        }
+
+        /* 屏幕显示样式 */
+        .screen-only {
+            display: block;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        /* 顶部操作栏 */
+        .action-bar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .action-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-screen {
+            height: 50px;
+        }
+
+        .title-group h1 {
+            font-size: 20px;
+            color: #1e3a5f;
+            margin-bottom: 3px;
+        }
+
+        .title-group p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: #1e3a5f;
+            color: white;
+            border-color: #1e3a5f;
+        }
+
+        .btn-primary:hover {
+            background: #2d4a6f;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* 打印内容区域 */
+        .print-content {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .print-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #1e3a5f;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .print-logo {
+            height: 45px;
+        }
+
+        .print-slogan {
+            font-size: 9px;
+            color: #666;
+            text-align: right;
+            font-style: italic;
+            max-width: 350px;
+            line-height: 1.3;
+        }
+
+        .doc-title {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* 两栏布局 */
+        .two-column-layout {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .left-sidebar {
+            width: 140px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 左侧栏 */
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .sidebar-title-cn {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-icon {
+            width: 70px;
+            height: 70px;
+            border: 2px solid #1e3a5f;
+            background: #f0f4f8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .checkbox-icon::before {
+            content: "✓\A✓\A✓";
+            white-space: pre;
+            font-size: 20px;
+            color: #1e3a5f;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .comments-label {
+            font-weight: bold;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .comments-box {
+            border: 2px solid #333;
+            flex: 1;
+            padding: 8px;
+            font-size: 10px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comments-box textarea {
+            width: 100%;
+            flex: 1;
+            border: none;
+            font-size: 10px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            overflow: hidden;
+        }
+
+        /* 信息表格 */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 8px;
+            font-size: 10px;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 1px solid #333;
+            padding: 4px 6px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background: #f5f5f5;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .info-header {
+            background: #1e3a5f !important;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        .info-table input {
+            width: 100%;
+            padding: 2px 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+
+        .note {
+            font-size: 9px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        /* 评估表格 */
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+            margin-bottom: 10px;
+            flex: 1;
+        }
+
+        .assessment-table th,
+        .assessment-table td {
+            border: 1px solid #333;
+            padding: 3px 5px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .assessment-table thead th {
+            background: #e8e8e8;
+            font-weight: bold;
+        }
+
+        .section-header {
+            background: #1e3a5f !important;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 4px;
+        }
+
+        .item-text {
+            font-size: 9px;
+            line-height: 1.3;
+        }
+
+        .item-desc {
+            font-size: 8px;
+            color: #555;
+            line-height: 1.3;
+            margin-top: 2px;
+        }
+
+        .band-col {
+            text-align: center;
+            width: 40px;
+        }
+
+        .score-col {
+            width: 80px;
+            text-align: center;
+        }
+
+        .score-select {
+            width: 100%;
+            padding: 2px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-size: 9px;
+            text-align: center;
+        }
+
+        .na-checkbox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 8px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .na-checkbox input {
+            width: 12px;
+            height: 12px;
+        }
+
+        .total-row {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        /* 百分比 */
+        .percentage-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .percentage-box {
+            border: 2px solid #333;
+            padding: 3px 12px;
+            margin-left: 8px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        /* 页脚 */
+        .footer {
+            font-size: 8px;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 8px;
+            margin-top: 10px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+            line-height: 1.4;
+        }
+
+        .footer-phone {
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        /* 打印样式 - 优化以填满整页 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                background: white;
+                font-size: 10px;
+                line-height: 1.4;
+            }
+
+            .screen-only {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+                height: 100vh;
+            }
+
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0;
+                page-break-inside: avoid;
+                height: 100%;
+            }
+
+            .print-content {
+                padding: 0;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .print-header {
+                margin-bottom: 5px;
+                padding-bottom: 5px;
+            }
+
+            .print-slogan {
+                font-size: 8px;
+                max-width: 250px;
+            }
+
+            .doc-title {
+                font-size: 12px;
+                font-weight: bold;
+                margin-bottom: 8px;
+            }
+
+            .two-column-layout {
+                flex: 1;
+                gap: 12px;
+                margin-bottom: 5px;
+            }
+
+            .left-sidebar {
+                width: 130px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .checkbox-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 10px;
+            }
+
+            .checkbox-icon::before {
+                font-size: 18px;
+            }
+
+            .comments-label {
+                font-size: 10px;
+                margin-bottom: 3px;
+            }
+
+            .comments-box {
+                flex: 1;
+                border: 1px solid #333;
+                padding: 6px;
+                font-size: 9px;
+                min-height: 150px;
+            }
+
+            .comments-box textarea {
+                min-height: 140px;
+                font-size: 9px;
+                overflow: hidden !important;
+                height: 100% !important;
+                resize: none;
+            }
+
+            .info-table,
+            .assessment-table {
+                font-size: 9px;
+            }
+
+            .info-table th,
+            .info-table td,
+            .assessment-table th,
+            .assessment-table td {
+                padding: 3px 5px;
+            }
+
+            .item-text {
+                font-size: 9px;
+            }
+
+            .item-desc {
+                font-size: 8px;
+            }
+
+            .note {
+                font-size: 8px;
+                margin-bottom: 6px;
+            }
+
+            .footer {
+                font-size: 7px;
+                padding-top: 5px;
+                margin-top: 5px;
+            }
+
+            .score-select,
+            .na-checkbox {
+                display: none;
+            }
+
+            .score-col {
+                font-size: 9px;
+                font-weight: bold;
+            }
+
+            input, textarea {
+                border: none !important;
+                background: transparent !important;
+                outline: none !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+
+            /* 确保所有输入内容在打印时显示 */
+            input[type="text"], input[type="date"], textarea {
+                -webkit-appearance: none;
+                appearance: none;
+                background: transparent;
+            }
+
+            /* 表格调整 */
+            .assessment-table {
+                margin-bottom: 8px;
+                flex: 1;
+            }
+
+            .band-col {
+                width: 35px;
+            }
+
+            .score-col {
+                width: 70px;
+            }
+
+            /* 确保内容在一页内 */
+            .two-column-layout {
+                page-break-inside: avoid;
+            }
+
+            .assessment-table {
+                page-break-inside: avoid;
+            }
+
+            .assessment-table tr {
+                page-break-inside: avoid;
+            }
+
+            /* 调整百分比显示 */
+            .percentage-row {
+                font-size: 11px;
+                margin-top: 5px;
+            }
+
+            .percentage-box {
+                padding: 2px 10px;
+                font-size: 11px;
+            }
+
+            /* 强制打印时显示图片 */
+            img {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .action-bar-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部操作栏（仅屏幕显示） -->
+    <div class="action-bar screen-only">
+        <div class="action-bar-content">
+            <div class="header-info">
+                <!-- ① 换成相对路径 -->
+                <img src="logo.png" alt="英领国际学校" class="logo-screen">
+                <div class="title-group">
+                    <h1>听课评估表</h1>
+                    <p>Class Observation Report</p>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn" onclick="resetForm()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    重置
+                </button>
+                <button class="btn" onclick="window.print()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    打印
+                </button>
+                <button class="btn btn-primary" onclick="exportPDF()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    导出PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <div class="card print-content">
+            <!-- 打印头部（包含logo） -->
+            <div class="print-header">
+                <!-- ② 打印用 logo 也改成相对路径 -->
+                <img src="logo.png" alt="英领国际学校" class="print-logo">
+                <div class="print-slogan">CULTIVATE AN INDIVIDUAL WITH INDIGENOUS SPIRIT AND DECOROUS MANNER</div>
+            </div>
+
+            <!-- 已去掉“附件二：” -->
+            <div class="doc-title">听课评估表</div>
+
+            <!-- 两栏布局 -->
+            <div class="two-column-layout">
+                <!-- 左侧栏 -->
+                <div class="left-sidebar">
+                    <div class="sidebar-title">Class Observation</div>
+                    <div class="sidebar-title">Report</div>
+                    <div class="sidebar-title-cn">听课评估表</div>
+                    
+                    <div class="checkbox-icon"></div>
+                    
+                    <div class="comments-label">Comments：</div>
+                    <div class="comments-label">听课意见及建议：</div>
+                    <div class="comments-box">
+                        <textarea id="comments" oninput="saveData()" style="overflow: hidden; resize: none;"></textarea>
+                    </div>
+                </div>
+
+                <!-- 右侧主内容 -->
+                <div class="main-content">
+                    <!-- 信息表格 -->
+                    <table class="info-table">
+                        <tr>
+                            <th colspan="4" class="info-header">Class observation info 听课信息</th>
+                        </tr>
+                        <tr>
+                            <th>Observer 听课人姓名：</th>
+                            <td><input type="text" id="observer" oninput="saveData()"></td>
+                            <th>Date 听课日期：</th>
+                            <td><input type="date" id="date" oninput="saveData()"></td>
+                        </tr>
+                        <tr>
+                            <th>Teacher 授课教师：</th>
+                            <td colspan="3"><input type="text" id="teacher" oninput="saveData()"></td>
+                        </tr>
+                        <tr>
+                            <th>Class 听课班级：</th>
+                            <td><input type="text" id="className" oninput="saveData()"></td>
+                            <th>Subject 授课科目：</th>
+                            <td><input type="text" id="subject" oninput="saveData()"></td>
+                        </tr>
+                        <tr>
+                            <th>Lecture topic 教学主题：</th>
+                            <td colspan="3"><input type="text" id="topic" oninput="saveData()"></td>
+                        </tr>
+                    </table>
+
+                    <div class="note">注：本评估表的评估依据为2023年9月英领国际学校教研院出台的"英领新课标"。</div>
+
+                    <!-- 评估表格 -->
+                    <table class="assessment-table">
+                        <thead>
+                            <tr>
+                                <th>Assessment criteria 评估标准</th>
+                                <th class="band-col">Band</th>
+                                <th class="score-col">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessmentBody">
+                            <!-- 由JavaScript生成 -->
+                        </tbody>
+                    </table>
+
+                    <!-- 百分比 -->
+                    <div class="percentage-row">
+                        <span>百分比</span>
+                        <div class="percentage-box" id="percentageValue">100</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 页脚 -->
+            <div class="footer">
+                <div class="footer-row">
+                    <span>Dalian New Airport Main School Address: Northside of the Quanguan Sport Park, Ganjingzi District, Dalian, Liaoning Province</span>
+                    <span class="footer-phone">Phone Number: 0411-39789866</span>
+                </div>
+                <div class="footer-row">
+                    <span>Dalian Shahekou Branch School Address: 14 E Modern Service Building, 620 Huanghelu, Shahekou, Dalian, Liaoning Province</span>
+                    <span class="footer-phone">Phone Number: 0411-39789866</span>
+                </div>
+                <div class="footer-row">
+                    <span>Dalian Teenager Campus Address: No.18-19 Shuma Road North Shuma Square, Shahekou District, Dalian, Liaoning Province</span>
+                    <span class="footer-phone">Phone Number: 0411-39585511</span>
+                </div>
+                <div class="footer-row">
+                    <span>Shenyang Branch School Address: Building A No. 15 Maoye centre No.185 Qingnian Street, Shenghe District, Shenyang, Liaoning Province</span>
+                    <span class="footer-phone">Phone Number: 024-31808858</span>
+                </div>
+                <div class="footer-row">
+                    <span>Nanjing Branch School Address: No. 239 Baota Road, Gaochun District, Nanjing, Jiangsu Province</span>
+                    <span class="footer-phone">Phone Number: 025-57336701</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 评估数据
+        const assessmentData = [
+            {
+                title: "Assessment 1 – Teacher's work ethics 教师基本素养评判",
+                items: [
+                    { 
+                        id: 'a1_1', 
+                        text: "1. Teacher's behaviour？ 教师行为规范？", 
+                        desc: "按时上课，不提前下课，衣着得体，不坐着上课，用语文明，不讨论与课堂无关内容，不接打电话，不以大量学生练习时间代替授课时间。", 
+                        band: 10 
+                    },
+                    { 
+                        id: 'a1_2', 
+                        text: "2. Classroom management? 课堂学生管理？", 
+                        desc: "制止学生课堂上睡觉，吃东西，玩电子设备，随意讲话打闹，做与本课无关的事情，纠正学生所发表的不当言论。", 
+                        band: 10 
+                    }
+                ]
+            },
+            {
+                title: "Assessment 2 – PAS (Preparation, Assignment, Support) 课前及课后",
+                items: [
+                    { id: 'a2_1', text: "1. Preparation？ 教师对本节课的准备是否充分？", band: 5 },
+                    { id: 'a2_2', text: "2. Class presentation? 课件和板书设计是否合理？", band: 5 },
+                    { id: 'a2_3', text: "3. Homework? 课后作业布置的内容是否合理？", band: 5 },
+                    { id: 'a2_4', text: "4. Preview assignment? 是否布置了预习的内容？", band: 5 }
+                ]
+            },
+            {
+                title: "Assessment 3 – LIDAS (Lead-in, Instruct, Dialogue, Activity, Sum-up) 教学过程",
+                items: [
+                    { id: 'a3_1', text: "1. Lead-in？ 是否设计了导入环节或预习检验？内容是否合理？", band: 5 },
+                    { id: 'a3_2', text: "2. Sum-up? 课程末端是否非常好的总结了该节课的主要内容？", band: 5 },
+                    { id: 'a3_3', text: "3. Pronunciation and accuracy? 语言（双语）表达是否准确？", band: 10 },
+                    { id: 'a3_4', text: "4. Activity? 课堂是否设计了课堂活动？设计是否合理？", band: 10 }
+                ]
+            },
+            {
+                title: "Assessment 4 - International class standards 国际课程质量标准",
+                items: [
+                    { id: 'a4_1', text: "1. International-mindedness? 该节课是否有效拓展了学生们的视野？", band: 5 },
+                    { id: 'a4_2', text: "2. Intriguing? 该节课是否有效地激发了学生对该学科的兴趣？", band: 5 },
+                    { id: 'a4_3', text: "3. Interactive? 该节课是否和学生形成了有效的互动？", band: 10 },
+                    { id: 'a4_4', text: "4. Independent? 该节课是否培养了学生独立思考的能力？", band: 10 }
+                ]
+            }
+        ];
+
+        // 初始化评估表格
+        function initAssessmentTable() {
+            const tbody = document.getElementById('assessmentBody');
+            let html = '';
+
+            assessmentData.forEach(section => {
+                html += `<tr><td colspan="3" class="section-header">${section.title}</td></tr>`;
+
+                section.items.forEach(item => {
+                    html += `
+                        <tr>
+                            <td>
+                                <div class="item-text">${item.text}</div>
+                                ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+                            </td>
+                            <td class="band-col">
+                                <span id="band_${item.id}">${item.band}</span>
+                            </td>
+                            <td class="score-col">
+                                <div class="screen-only">
+                                    <select class="score-select" id="score_${item.id}" onchange="handleScoreChange('${item.id}', ${item.band})">
+                                        <option value="">选择分数</option>
+                                        ${generateScoreOptions(item.band)}
+                                    </select>
+                                    <label class="na-checkbox">
+                                        <input type="checkbox" id="na_${item.id}" onchange="handleNAChange('${item.id}', ${item.band})">
+                                        不适用
+                                    </label>
+                                </div>
+                                <span class="print-only" id="print_score_${item.id}"></span>
+                            </td>
+                        </tr>
+                    `;
+                });
+            });
+
+            html += `
+                <tr class="total-row">
+                    <td>Total score 得分总和</td>
+                    <td class="band-col"><span id="totalBand">100</span></td>
+                    <td class="score-col"><span id="totalScore">0</span></td>
+                </tr>
+            `;
+
+            tbody.innerHTML = html;
+            loadData();
+        }
+
+        // 生成分数选项
+        function generateScoreOptions(band) {
+            let options = '';
+            for (let i = 0; i <= band; i++) {
+                options += `<option value="${i}">${i}</option>`;
+            }
+            return options;
+        }
+
+        // 处理分数变化
+        function handleScoreChange(itemId, band) {
+            const naCheckbox = document.getElementById(`na_${itemId}`);
+            const scoreSelect = document.getElementById(`score_${itemId}`);
+            const printScore = document.getElementById(`print_score_${itemId}`);
+            
+            if (scoreSelect.value !== '') {
+                naCheckbox.checked = false;
+                printScore.textContent = scoreSelect.value;
+            } else {
+                printScore.textContent = '';
+            }
+            
+            calculateResults();
+            saveData();
+        }
+
+        // 处理不适用变化
+        function handleNAChange(itemId, band) {
+            const naCheckbox = document.getElementById(`na_${itemId}`);
+            const scoreSelect = document.getElementById(`score_${itemId}`);
+            const bandDisplay = document.getElementById(`band_${itemId}`);
+            const printScore = document.getElementById(`print_score_${itemId}`);
+            
+            if (naCheckbox.checked) {
+                scoreSelect.value = '';
+                scoreSelect.disabled = true;
+                bandDisplay.innerHTML = '<span style="color: #94a3b8;">N/A</span>';
+                printScore.textContent = 'N/A';
+            } else {
+                scoreSelect.disabled = false;
+                bandDisplay.textContent = band;
+                printScore.textContent = '';
+            }
+            
+            calculateResults();
+            saveData();
+        }
+
+        // 计算结果
+        function calculateResults() {
+            let totalBand = 0;
+            let totalScore = 0;
+
+            assessmentData.forEach(section => {
+                section.items.forEach(item => {
+                    const naCheckbox = document.getElementById(`na_${item.id}`);
+                    const scoreSelect = document.getElementById(`score_${item.id}`);
+                    
+                    if (naCheckbox.checked) {
+                        // 不适用，不计入
+                    } else if (scoreSelect.value !== '') {
+                        totalBand += item.band;
+                        totalScore += parseInt(scoreSelect.value);
+                    }
+                });
+            });
+
+            const percentage = totalBand > 0 ? Math.round((totalScore / totalBand) * 100) : 0;
+
+            document.getElementById('totalBand').textContent = totalBand;
+            document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('percentageValue').textContent = percentage;
+        }
+
+        // 保存数据到localStorage
+        function saveData() {
+            const data = {
+                observer: document.getElementById('observer').value,
+                date: document.getElementById('date').value,
+                teacher: document.getElementById('teacher').value,
+                className: document.getElementById('className').value,
+                subject: document.getElementById('subject').value,
+                topic: document.getElementById('topic').value,
+                comments: document.getElementById('comments').value,
+                scores: {}
+            };
+
+            assessmentData.forEach(section => {
+                section.items.forEach(item => {
+                    data.scores[item.id] = {
+                        score: document.getElementById(`score_${item.id}`).value,
+                        na: document.getElementById(`na_${item.id}`).checked
+                    };
+                });
+            });
+
+            localStorage.setItem('classObservationData', JSON.stringify(data));
+        }
+
+        // 从localStorage加载数据
+        function loadData() {
+            const savedData = localStorage.getItem('classObservationData');
+            if (!savedData) {
+                calculateResults();
+                return;
+            }
+
+            const data = JSON.parse(savedData);
+
+            document.getElementById('observer').value = data.observer || '';
+            document.getElementById('date').value = data.date || '';
+            document.getElementById('teacher').value = data.teacher || '';
+            document.getElementById('className').value = data.className || '';
+            document.getElementById('subject').value = data.subject || '';
+            document.getElementById('topic').value = data.topic || '';
+            document.getElementById('comments').value = data.comments || '';
+
+            assessmentData.forEach(section => {
+                section.items.forEach(item => {
+                    if (data.scores && data.scores[item.id]) {
+                        const itemData = data.scores[item.id];
+                        document.getElementById(`score_${item.id}`).value = itemData.score || '';
+                        document.getElementById(`na_${item.id}`).checked = itemData.na || false;
+                        
+                        if (itemData.na) {
+                            handleNAChange(item.id, item.band);
+                        } else if (itemData.score) {
+                            document.getElementById(`print_score_${item.id}`).textContent = itemData.score;
+                        }
+                    }
+                });
+            });
+
+            calculateResults();
+        }
+
+        // 重置表单
+        function resetForm() {
+            if (!confirm('确定要重置所有数据吗？此操作不可恢复。')) {
+                return;
+            }
+
+            document.getElementById('observer').value = '';
+            document.getElementById('date').value = '';
+            document.getElementById('teacher').value = '';
+            document.getElementById('className').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('topic').value = '';
+            document.getElementById('comments').value = '';
+
+            assessmentData.forEach(section => {
+                section.items.forEach(item => {
+                    document.getElementById(`score_${item.id}`).value = '';
+                    document.getElementById(`na_${item.id}`).checked = false;
+                    document.getElementById(`score_${item.id}`).disabled = false;
+                    document.getElementById(`band_${item.id}`).textContent = item.band;
+                    document.getElementById(`print_score_${item.id}`).textContent = '';
+                });
+            });
+
+            localStorage.removeItem('classObservationData');
+            calculateResults();
+        }
+
+        // 导出PDF
+        function exportPDF() {
+            alert('请在打印对话框中选择"另存为PDF"或"Microsoft Print to PDF"来导出PDF文件。');
+            window.print();
+        }
+
+        // 页面加载时初始化
+        window.onload = function() {
+            initAssessmentTable();
+        };
+    </script>
+</body>
+</html>
